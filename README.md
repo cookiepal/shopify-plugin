@@ -47,4 +47,6 @@ A zero-config JavaScript bridge that integrates CookiePal consent states with Sh
    Whenever a user accepts or rejects categories in the banner, their choices are immediately synced into Shopify’s Customer Privacy API—no extra theme edits or custom scripts needed.
 
 
-> Built with ❤️ by CookiePal
+## Demo Video
+
+A walkthrough video of the plugin functionality: [CookiePal Banner Demo](https://www.youtube.com/watch?v=Jjd3SSp6NvM)
