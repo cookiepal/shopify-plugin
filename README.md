@@ -1,12 +1,13 @@
 # CookiePal Shopify Consent Bridge
 
-A zero-config JavaScript bridge that integrates CookiePal consent states with Shopify’s Customer Privacy API. Simply paste your CookiePal snippet into `theme.liquid`—no additional setup required.
+A zero-config JavaScript bridge that integrates CookiePal consent states with Shopify’s Customer Privacy API for GDPR, CCPA, and LGPD workflows. Simply paste your CookiePal snippet into `theme.liquid`—no additional setup required.
 
 
 ## Features
 
 - 🔄 **Automatic consent sync**: pushes CookiePal consent changes into Shopify’s Customer Privacy API  
 - ⚙️ Maps CookiePal categories (`analytics`, `advertisement`, `functional`) to Shopify’s consent flags (`analytics`, `marketing`, `preferences`)  
+- 🌎 Supports GDPR and LGPD through the same consent-category sync path, with optional CCPA `sale_of_data` sync when CookiePal provides that category
 - 🚀 Initializes on page load or immediately if the page is already loaded  
 - 🔌 No build steps or extra files—just your CookiePal snippet
 
@@ -15,6 +16,7 @@ A zero-config JavaScript bridge that integrates CookiePal consent states with Sh
 
 - Shopify Online Store 2.0 theme  
 - CookiePal banner script loaded on your storefront  
+- CookiePal configured for the privacy workflows you need, such as GDPR, CCPA, and LGPD
 
 
 ## How It Works
@@ -27,7 +29,7 @@ A zero-config JavaScript bridge that integrates CookiePal consent states with Sh
 
    * Ensures Shopify’s Customer Privacy API is available (`consent-tracking-api`).
    * Reads existing consent from `window.getCookiepalConsent()` or legacy `window.cookiepal.categories`.
-   * Maps CookiePal categories to Shopify flags:
+   * Maps CookiePal categories to Shopify flags for GDPR and LGPD:
 
      ```js
      {
@@ -36,6 +38,7 @@ A zero-config JavaScript bridge that integrates CookiePal consent states with Sh
        preferences: !!consentCategories.functional
      }
      ```
+   * Includes Shopify’s separate `sale_of_data` flag only when CookiePal provides a dedicated `sale_of_data` consent value, which can be used for CCPA data sale/sharing opt-out workflows. It is not inferred from `advertisement` consent.
    * Calls:
 
      ```js
